@@ -1,14 +1,14 @@
 {
-  "name": "steamdetemureact",
+  "name": "gameup-3-frontend",
   "private": true,
-  "version": "0.0.0",
+  "version": "3.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "karma start karma.conf.cjs --single-run",
+    "test": "node --test tests/*.test.mjs",
     "test:watch": "karma start karma.conf.cjs",
     "test:coverage": "karma start karma.conf.cjs --single-run"
   },
