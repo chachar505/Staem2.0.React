@@ -1,30 +1,30 @@
 import { useMemo, useState } from "react";
+import {useNavigate} from "react-router-dom";
+import {useJuegos} from "../hooks/useJuegos";
+import {useAuth} from "../context/AuthContext";
+import {bibliotecaApi} from "../services/gameupApi";
+import {filtrarJuegos,opcionesUnicas} from "../utils/catalogFilters";
 import { Link } from "react-router-dom";
-import { videojuegos } from "../data/videojuegos";
-import { agregarBiblioteca } from "../biblioteca";
+
 import "./Catalogo.css";
 
 function Catalogo() {
+    const {videojuegos,cargando,error}=useJuegos();
+    const {usuario}=useAuth();
+    const navigate=useNavigate();
+    const [mensaje,setMensaje]=useState("");
     const [busqueda, setBusqueda] = useState("");
     const [generoSeleccionado, setGeneroSeleccionado] = useState("");
     const [plataformaSeleccionada, setPlataformaSeleccionada] = useState("");
 
     // Las opciones se obtienen de los datos para mantenerse actualizadas.
-    const generos = [...new Set(videojuegos.map((juego) => juego.genero))].sort((a, b) => a.localeCompare(b, "es"));
-    const plataformas = [...new Set(videojuegos.map((juego) => juego.plataforma))].sort((a, b) => a.localeCompare(b, "es"));
+    const generos = opcionesUnicas(videojuegos,"genero");
+    const plataformas = opcionesUnicas(videojuegos,"plataforma");
 
     // Filtramos el catálogo según todos los campos seleccionados.
-    const juegosFiltrados = useMemo(() => {
-        const texto = busqueda.trim().toLocaleLowerCase("es");
-
-        return videojuegos.filter((juego) => {
-            const coincideNombre = juego.nombre.toLocaleLowerCase("es").includes(texto);
-            const coincideGenero = !generoSeleccionado || juego.genero === generoSeleccionado;
-            const coincidePlataforma = !plataformaSeleccionada || juego.plataforma === plataformaSeleccionada;
-
-            return coincideNombre && coincideGenero && coincidePlataforma;
-        });
-    }, [busqueda, generoSeleccionado, plataformaSeleccionada]);
+    const juegosFiltrados = useMemo(() => filtrarJuegos(videojuegos,{
+        busqueda,genero:generoSeleccionado,plataforma:plataformaSeleccionada
+    }), [videojuegos,busqueda,generoSeleccionado,plataformaSeleccionada]);
 
     const limpiarFiltros = () => {
         setBusqueda("");
@@ -32,9 +32,10 @@ function Catalogo() {
         setPlataformaSeleccionada("");
     };
 
-    const agregarJuego = (videojuego) => {
-        agregarBiblioteca(videojuego);
-        alert(`${videojuego.nombre} fue agregado a tu biblioteca`);
+    const agregarJuego = async (videojuego) => {
+        if(!usuario){navigate('/login');return;}
+        try {await bibliotecaApi.agregar(videojuego.id);setMensaje(`${videojuego.nombre} fue agregado a tu biblioteca`);}
+        catch(e){setMensaje(e.message);}
     };
 
     return (
@@ -45,6 +46,9 @@ function Catalogo() {
                 <span>Explora nuestra colección de videojuegos.</span>
             </div>
 
+            {cargando && <p className="estado-api">Cargando videojuegos desde la API...</p>}
+            {error && <p className="estado-api" role="alert">{error}</p>}
+            {mensaje && <p className="estado-api" role="status">{mensaje}</p>}
             <section className="catalogo-filtros" aria-label="Buscar y filtrar videojuegos">
                 <h2>Buscar y filtrar videojuegos</h2>
                 <label className="solo-lectores" htmlFor="buscar-videojuego">Buscar por nombre</label>
@@ -78,7 +82,7 @@ function Catalogo() {
                 <p>Mostrando <strong>{juegosFiltrados.length}</strong> de <strong>{videojuegos.length}</strong> videojuegos</p>
             </div>
 
-            {juegosFiltrados.length > 0 ? (
+            {!cargando && !error && (juegosFiltrados.length > 0 ? (
                 <div className="catalogo-grid">
                     {juegosFiltrados.map((videojuego) => (
                         <article className="juego-card" key={videojuego.id}>
@@ -109,7 +113,7 @@ function Catalogo() {
                     <p>Prueba con otro nombre o modifica los filtros seleccionados.</p>
                     <button type="button" className="limpiar-filtros" onClick={limpiarFiltros}>Ver todo el catálogo</button>
                 </div>
-            )}
+            ))}
         </main>
     );
 }
