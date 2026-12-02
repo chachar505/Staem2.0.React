@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {authApi} from "../services/gameupApi";
 
+import "./Login.css";
+
 function Registro() {
     const navigate = useNavigate();
 
@@ -20,56 +22,63 @@ function Registro() {
     };
 
     return (
-        <main className="container py-5">
+        <main className="login-page">
 
-            <div className="mx-auto" style={{ maxWidth: "500px" }}>
+            <div className="auth-layout">
+                <aside className="auth-intro">
+                    <p className="login-logo">GAMEUP / TU COLECCIÓN</p>
+                    <h2>Construye tu propia colección.</h2>
+                    <p>Tu espacio para organizar los videojuegos que más te gustan.</p>
+                    <ul className="auth-perks"><li>▦ Guarda tus favoritos</li><li>✓ Registra tu progreso</li><li>✦ Explora el catálogo</li></ul>
+                </aside>
+                <div className="login-card">
 
-                <h1 className="mb-3">
+                <h1>
                     Crear una cuenta
                 </h1>
 
-                <p className="text-muted mb-4">
+                <p className="login-descripcion">
                     Regístrate para comenzar a utilizar GameUp.
                 </p>
 
                 <form onSubmit={crearCuenta}>
 
-                    <div className="mb-3">
-                        <label className="form-label">
+                    <div className="login-campo">
+                        <label htmlFor="registro-nombre">
                             Nombre
                         </label>
 
                         <input
-                            type="text"
-                            className="form-control"
+                            id="registro-nombre" type="text" autoComplete="name"
+
                             value={nombre}
                             onChange={(e) => setNombre(e.target.value)}
                             placeholder="Ingresa tu nombre"
                         />
                     </div>
 
-                    <div className="mb-3">
-                        <label className="form-label">
+                    <div className="login-campo">
+                        <label htmlFor="registro-correo">
                             Correo electrónico
                         </label>
 
                         <input
-                            type="email"
-                            className="form-control"
+                            id="registro-correo" type="email" autoComplete="email"
+
                             value={correo}
                             onChange={(e) => setCorreo(e.target.value)}
                             placeholder="ejemplo@correo.com"
                         />
                     </div>
 
-                    <div className="mb-3">
-                        <label className="form-label">
+                    <div className="login-campo">
+                        <label htmlFor="registro-contrasena">
                             Contraseña
                         </label>
 
                         <input
-                            type="password"
-                            className="form-control"
+                            id="registro-contrasena" type="password" autoComplete="new-password"
+
                             value={contrasena}
                             onChange={(e) => setContrasena(e.target.value)}
                             placeholder="Mínimo 12 caracteres"
@@ -78,21 +87,21 @@ function Registro() {
                     </div>
 
                     {error && (
-                        <p className="text-danger">
+                        <p className="login-error" role="alert">
                             {error}
                         </p>
                     )}
 
                     <button
                         type="submit"
-                        className="btn btn-primary w-100"
+                        className="login-boton" disabled={enviando}
                     >
                         {enviando?"Creando cuenta...":"Crear cuenta"}
                     </button>
 
                 </form>
 
-                <div className="mt-4">
+                <div className="login-registro">
                     <span>
                         ¿Ya tienes una cuenta?{" "}
                     </span>
@@ -104,6 +113,7 @@ function Registro() {
 
             </div>
 
+        </div>
         </main>
     );
 }

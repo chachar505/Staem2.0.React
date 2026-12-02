@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {useJuegos} from "../hooks/useJuegos";
 
@@ -6,7 +7,22 @@ import "./Inicio.css";
 
 function Inicio() {
     const {videojuegos,cargando,error} = useJuegos();
-    const juegoPrincipal = videojuegos[0];
+    const juegosCarrusel = videojuegos.slice(0, 5);
+    const cantidad = juegosCarrusel.length;
+    const [indice, setIndice] = useState(0);
+    const [interactuando, setInteractuando] = useState(false);
+    const [enfocado, setEnfocado] = useState(false);
+    const actual = cantidad ? indice % cantidad : 0;
+    const juegoPrincipal = juegosCarrusel[actual];
+
+    useEffect(() => {
+        if (cantidad < 2 || interactuando || enfocado) return;
+        const intervalo = window.setInterval(() => {
+            setIndice(i => (i + 1) % cantidad);
+        }, 5000);
+        return () => window.clearInterval(intervalo);
+    }, [cantidad, interactuando, enfocado]);
+
     const juegosDestacados = videojuegos.slice(1, 5);
 
     return (
@@ -55,33 +71,34 @@ function Inicio() {
 
 
                 {juegoPrincipal && (
-                    <Link
-                        to={`/videojuego/${juegoPrincipal.id}`}
-                        className="juego-principal"
+                    <section
+                        className="inicio-carrusel"
+                        aria-label="Videojuegos destacados"
+                        aria-roledescription="carrusel"
+                        onMouseEnter={() => setInteractuando(true)}
+                        onMouseLeave={() => setInteractuando(false)}
+                        onFocusCapture={() => setEnfocado(true)}
+                        onBlurCapture={e => {
+                            if (!e.currentTarget.contains(e.relatedTarget)) setEnfocado(false);
+                        }}
                     >
-
-                        <img
-                            src={juegoPrincipal.imagen}
-                            alt={juegoPrincipal.nombre}
-                        />
-
-                        <div className="juego-principal-info">
-
-                            <p>
-                                Videojuego destacado
-                            </p>
-
-                            <h2>
-                                {juegoPrincipal.nombre}
-                            </h2>
-
-                            <span>
-                                Ver detalles →
-                            </span>
-
-                        </div>
-
-                    </Link>
+                        <Link
+                            key={juegoPrincipal.id}
+                            to={`/videojuego/${juegoPrincipal.id}`}
+                            className="juego-principal"
+                            aria-label={"Ver detalles de " + juegoPrincipal.nombre}
+                        >
+                            <div className="gameup-cover">
+                                <img className="gameup-cover-bg" src={juegoPrincipal.imagen} alt="" aria-hidden="true" />
+                                <img className="gameup-cover-main" src={juegoPrincipal.imagen} alt={juegoPrincipal.nombre} />
+                            </div>
+                            <div className="juego-principal-info">
+                                <p>Videojuego destacado</p>
+                                <h2>{juegoPrincipal.nombre}</h2>
+                                <span>Ver detalles →</span>
+                            </div>
+                        </Link>
+                    </section>
                 )}
 
             </section>
@@ -127,10 +144,10 @@ function Inicio() {
                             className="destacado-card"
                         >
 
-                            <img
-                                src={videojuego.imagen}
-                                alt={videojuego.nombre}
-                            />
+                            <div className="gameup-cover">
+                                <img className="gameup-cover-bg" src={videojuego.imagen} alt="" aria-hidden="true" loading="lazy" />
+                                <img className="gameup-cover-main" src={videojuego.imagen} alt={videojuego.nombre} loading="lazy" />
+                            </div>
 
                             <div className="destacado-info">
 

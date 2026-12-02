@@ -271,3 +271,18 @@
         font-size: 19px;
     }
 }
+
+/* GameUp collection visual identity */
+.contacto-page { padding: 36px clamp(16px, 5vw, 72px) 64px; background: #f7f4fc; }
+.contacto-page .contacto-encabezado { max-width: 1280px; text-align: left; padding: clamp(24px, 4vw, 48px); border-radius: 24px; background: radial-gradient(ellipse at 100% 0%, #b477d9 0%, transparent 58%), linear-gradient(125deg, #512780, #8449ba 75%); box-shadow: 0 16px 36px #58318725; }
+.contacto-page .contacto-encabezado > p { color: #eedbff; font-size: .72rem; font-weight: 800; letter-spacing: .16em; }
+.contacto-page .contacto-encabezado h1 { color: white; font-weight: 800; font-size: clamp(2rem, 4vw, 3.4rem); }
+.contacto-page .contacto-encabezado > span { color: #f3e7ff; }
+.contacto-page .contacto-contenedor { width: min(100%, 960px); border: 1px solid #e7dff0; border-radius: 18px; box-shadow: 0 5px 16px #43235d0b; }
+.contacto-page .contacto-campo input, .contacto-page .contacto-campo select, .contacto-page .contacto-campo textarea { background: #fcfaff; border-color: #ded4e8; }
+.contacto-page .contacto-campo input[aria-invalid="true"], .contacto-page .contacto-campo select[aria-invalid="true"], .contacto-page .contacto-campo textarea[aria-invalid="true"] { border-color: #c94b5b; }
+.contacto-page .contacto-boton-principal { background: #7840b2; }
+.contacto-page .contacto-boton-principal:hover { background: #613096; }
+.contacto-page .contacto-boton-secundario { background: #f0e7fa; color: #64349a; }
+@media (max-width: 520px) { .contacto-page { padding: 18px 14px 40px; } .contacto-page .contacto-encabezado { border-radius: 18px; } }
+@media (prefers-reduced-motion: reduce) { .contacto-page button { transition: none; } .contacto-page button:hover { transform: none; } }

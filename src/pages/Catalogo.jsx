@@ -87,8 +87,9 @@ function Catalogo() {
                     {juegosFiltrados.map((videojuego) => (
                         <article className="juego-card" key={videojuego.id}>
                             <Link to={`/videojuego/${videojuego.id}`} className="juego-imagen-link">
-                                <div className="juego-imagen">
-                                    <img src={videojuego.imagen} alt={videojuego.nombre} />
+                                <div className="juego-imagen gameup-cover">
+                                    <img className="gameup-cover-bg" src={videojuego.imagen} alt="" aria-hidden="true" loading="lazy" />
+                                    <img className="gameup-cover-main" src={videojuego.imagen} alt={videojuego.nombre} loading="lazy" />
                                 </div>
                             </Link>
                             <div className="juego-contenido">

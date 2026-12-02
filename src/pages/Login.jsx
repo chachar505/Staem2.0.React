@@ -20,11 +20,16 @@ function Login() {
     return (
         <main className="login-page">
 
-            <div className="login-card">
+            <div className="auth-layout">
+                <aside className="auth-intro">
+                    <p className="login-logo">GAMEUP / TU COLECCIÓN</p>
+                    <h2>Tu próxima aventura te espera.</h2>
+                    <p>Vuelve a descubrir tus favoritos y continúa tu colección.</p>
+                    <ul className="auth-perks"><li>▦ Tu biblioteca personal</li><li>✓ Organiza tus juegos</li><li>✦ Descubre nuevos títulos</li></ul>
+                </aside>
+                <div className="login-card">
 
-                <div className="login-logo">
-                    GameUp
-                </div>
+
 
                 <h1>
                     Iniciar sesión
@@ -43,7 +48,7 @@ function Login() {
 
                         <input
                             id="correo"
-                            type="email"
+                            type="email" autoComplete="email"
                             value={correo}
                             onChange={(e) => setCorreo(e.target.value)}
                             placeholder="ejemplo@correo.com"
@@ -57,7 +62,7 @@ function Login() {
 
                         <input
                             id="contrasena"
-                            type="password"
+                            type="password" autoComplete="current-password"
                             value={contrasena}
                             onChange={(e) => setContrasena(e.target.value)}
                             placeholder="Ingresa tu contraseña"
@@ -72,7 +77,7 @@ function Login() {
 
                     <button
                         type="submit"
-                        className="login-boton"
+                        className="login-boton" disabled={enviando}
                     >
                         {enviando ? "Conectando..." : "Iniciar sesión"}
                     </button>
@@ -91,6 +96,7 @@ function Login() {
 
             </div>
 
+        </div>
         </main>
     );
 }

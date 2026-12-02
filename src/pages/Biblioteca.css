@@ -1,196 +1,81 @@
 .biblioteca-page {
     min-height: 100vh;
+    padding: 36px clamp(16px, 5vw, 72px) 64px;
     background: #f7f4fc;
-    color: #2d2340;
-    padding: 40px 6%;
+    color: #342344;
 }
-
-.biblioteca-titulo {
-    font-size: 38px;
-    font-weight: bold;
-    color: #5b2c83;
-    margin-bottom: 40px;
-}
-
-.biblioteca-seccion {
-    margin-bottom: 50px;
-}
-
-.biblioteca-seccion-titulo {
-    font-size: 26px;
-    color: #5b2c83;
-    margin-bottom: 25px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #ddd2eb;
-}
-
-.biblioteca-grid {
+.biblioteca-page .bib-container { max-width: 1280px; margin: auto; }
+.biblioteca-page .bib-hero {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 25px;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 32px;
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: 24px;
+    color: #fff;
+    background: radial-gradient(ellipse at 100% 0%, #b477d9 0%, transparent 58%), linear-gradient(125deg, #512780, #8449ba 75%);
+    box-shadow: 0 16px 36px #58318725;
 }
-
-.juego-card {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid #e4dcef;
-    box-shadow: 0 4px 12px rgba(91, 44, 131, 0.12);
-    transition: transform 0.2s, box-shadow 0.2s;
+.biblioteca-page .bib-eyebrow { font-size: .72rem; font-weight: 800; letter-spacing: .16em; color: #eedbff; margin-bottom: 12px; }
+.biblioteca-page .bib-hero h1 { color: white; margin: 0 0 8px; font-size: clamp(2rem, 4vw, 3.4rem); }
+.biblioteca-page .bib-subtitle { color: #f3e7ff; margin-bottom: 26px; }
+.biblioteca-page .bib-progress-label { display: flex; justify-content: space-between; gap: 10px; font-size: .85rem; margin-bottom: 8px; }
+.biblioteca-page .bib-progress { height: 9px; background: #ffffff35; border-radius: 99px; overflow: hidden; }
+.biblioteca-page .bib-progress span { display: block; height: 100%; border-radius: inherit; background: #e6f8d8; transition: width .3s ease; }
+.biblioteca-page .bib-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.biblioteca-page .bib-stat { display: flex; flex-direction: column; min-width: 0; gap: 5px; padding: 15px; border-radius: 16px; background: #ffffff19; border: 1px solid #ffffff40; }
+.biblioteca-page .bib-stat-icon { font-size: 1.25rem; line-height: 1; color: #ead9ff; }
+.biblioteca-page .bib-stat strong { color: white; font-size: clamp(1.4rem, 3vw, 2.2rem); line-height: 1.1; }
+.biblioteca-page .bib-stat > span:last-child { font-size: .82rem; color: #fff; overflow-wrap: anywhere; }
+.biblioteca-page .bib-filters { margin: 26px 0 30px; background: white; border: 1px solid #e7dff0; border-radius: 18px; padding: 18px 20px 0; box-shadow: 0 4px 18px #44206409; }
+.biblioteca-page .bib-filter-row { display: grid; grid-template-columns: 1.5fr 1fr 1fr auto; gap: 10px; }
+.biblioteca-page .bib-filter-row input, .biblioteca-page .bib-filter-row select { min-width: 0; width: 100%; min-height: 44px; border-radius: 9px; border: 1px solid #ded4e8; background: #fcfaff; color: #453354; padding: 9px 12px; font-size: .9rem; }
+.biblioteca-page .bib-clear { background: #f0e7fa; padding: 10px 14px; border-radius: 9px; color: #64349a; font-size: .86rem; font-weight: 700; }
+.biblioteca-page .bib-clear:hover { background: #e5d5f5; }
+.biblioteca-page .bib-tabs { display: flex; flex-wrap: wrap; gap: 5px 18px; margin-top: 12px; }
+.biblioteca-page .bib-tabs button { display: flex; align-items: center; gap: 7px; background: transparent; color: #6e607c; padding: 11px 6px; font-weight: 700; border-bottom: 3px solid transparent; }
+.biblioteca-page .bib-tabs button[aria-pressed="true"] { color: #7138ac; border-bottom-color: #7138ac; }
+.biblioteca-page .bib-tabs span { font-size: .75rem; padding: 2px 7px; border-radius: 20px; background: #f0e9f7; color: #633697; }
+.biblioteca-page .bib-section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.biblioteca-page .bib-section-head h2 { margin: 0; font-size: 1.6rem; font-weight: 800; }
+.biblioteca-page .bib-section-head > span { color: #756681; font-size: .9rem; }
+.biblioteca-page .bib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr)); gap: 20px; }
+.biblioteca-page .bib-card { min-width: 0; display: flex; flex-direction: column; background: white; border: 1px solid #e7dff0; border-radius: 17px; overflow: hidden; box-shadow: 0 5px 16px #43235d0b; transition: transform .2s, box-shadow .2s; }
+.biblioteca-page .bib-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px #43235d21; }
+.biblioteca-page .bib-cover { display: flex; flex-direction: column; align-items: flex-start; background: #f2edf8; overflow: hidden; padding: 12px 12px 8px; }
+.biblioteca-page .bib-cover img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.biblioteca-page .bib-badge { order: -1; margin-bottom: 8px; border-radius: 99px; padding: 6px 11px; font-size: .76rem; font-weight: 800; box-shadow: 0 2px 8px #0002; }
+.biblioteca-page .bib-done { background: #e5f8ec; color: #17633b; }
+.biblioteca-page .bib-pending { background: #fff0d7; color: #83530a; }
+.biblioteca-page .bib-card-body { padding: 17px; display: flex; flex: 1; flex-direction: column; }
+.biblioteca-page .bib-card-body h3 { font-size: 1.12rem; margin: 0 0 12px; overflow-wrap: anywhere; }
+.biblioteca-page .bib-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 18px; }
+.biblioteca-page .bib-tags span { background: #f2edf8; color: #69527e; padding: 4px 8px; border-radius: 6px; font-size: .78rem; overflow-wrap: anywhere; }
+.biblioteca-page .bib-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.biblioteca-page .bib-actions button { min-height: 40px; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: .82rem; }
+.biblioteca-page .bib-primary { flex: 1; background: #7840b2; color: #fff; }
+.biblioteca-page .bib-primary:hover { background: #613096; }
+.biblioteca-page .bib-remove { background: #fff; border: 1px solid #e5dce9; color: #8e3852; }
+.biblioteca-page .bib-remove:hover { background: #fceaf0; }
+.biblioteca-page .bib-empty { padding: 42px 20px; border: 1px dashed #dac9e9; border-radius: 18px; text-align: center; color: #746980; background: #fdfbff; }
+.biblioteca-page .bib-empty-icon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #eee2fa; color: #7840b2; font-size: 25px; margin-bottom: 14px; }
+.biblioteca-page .bib-empty h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.biblioteca-page .bib-error { margin: 18px 0; padding: 12px 16px; background: #fff0f3; color: #8a2941; border-radius: 9px; }
+@media (max-width: 900px) {
+    .biblioteca-page .bib-hero { grid-template-columns: 1fr; gap: 24px; }
+    .biblioteca-page .bib-filter-row { grid-template-columns: 1fr 1fr; }
 }
-
-.juego-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(91, 44, 131, 0.2);
+@media (max-width: 520px) {
+    .biblioteca-page { padding: 18px 14px 40px; }
+    .biblioteca-page .bib-hero { padding: 22px 16px; border-radius: 18px; }
+    .biblioteca-page .bib-stats { gap: 6px; }
+    .biblioteca-page .bib-stat { padding: 10px 8px; }
+    .biblioteca-page .bib-filters { padding: 14px 12px 0; }
+    .biblioteca-page .bib-filter-row { grid-template-columns: 1fr; }
+    .biblioteca-page .bib-tabs { gap: 3px; }
+    .biblioteca-page .bib-tabs button { font-size: .8rem; gap: 3px; }
 }
-
-.juego-imagen {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-}
-
-.juego-contenido {
-    padding: 20px;
-}
-
-.juego-nombre {
-    font-size: 20px;
-    color: #3d2854;
-    margin-bottom: 15px;
-}
-
-.juego-dato {
-    color: #746980;
-    margin: 8px 0;
-}
-
-.juego-dato strong {
-    color: #4b3560;
-}
-
-.juego-botones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.boton-jugado,
-.boton-pendiente {
-    border: none;
-    padding: 9px 14px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: 0.2s;
-}
-
-.boton-jugado {
-    background: #7b3fb5;
-    color: white;
-}
-
-.boton-jugado:hover {
-    background: #682f9b;
-}
-
-.boton-pendiente {
-    background: #d9c2eb;
-    color: #5b2c83;
-}
-
-.boton-pendiente:hover {
-    background: #cbb0e1;
-}
-
-.sin-juegos {
-    color: #8b8195;
-    font-size: 16px;
-}
-
-.boton-quitar {
-    border: none;
-    padding: 9px 14px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
-    background: #f3d6dc;
-    color: #8a2638;
-    transition: 0.2s;
-}
-
-.boton-quitar:hover {
-    background: #eabac5;
-}
-
-.biblioteca-filtros {
-    background: white;
-    border: 1px solid #e4dcef;
-    border-radius: 12px;
-    padding: 22px;
-    margin-bottom: 40px;
-    box-shadow: 0 4px 12px rgba(91, 44, 131, 0.08);
-}
-
-.biblioteca-filtros h2 {
-    color: #5b2c83;
-    font-size: 20px;
-    margin: 0 0 16px;
-}
-
-.biblioteca-buscador {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid #d8c9e6;
-    border-radius: 8px;
-    font-size: 16px;
-    margin-bottom: 14px;
-    box-sizing: border-box;
-}
-
-.biblioteca-buscador:focus,
-.biblioteca-filtros-opciones select:focus {
-    outline: 2px solid #b995d8;
-    border-color: #7b3fb5;
-}
-
-.biblioteca-filtros-opciones {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.biblioteca-filtros-opciones select {
-    width: 100%;
-    padding: 11px 12px;
-    border: 1px solid #d8c9e6;
-    border-radius: 8px;
-    background: white;
-    color: #3d2854;
-    font-size: 15px;
-}
-
-.boton-limpiar-filtros {
-    margin-top: 14px;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 7px;
-    background: #eee5f6;
-    color: #5b2c83;
-    cursor: pointer;
-}
-
-.boton-limpiar-filtros:hover {
-    background: #dfcceb;
-}
-
-@media (max-width: 700px) {
-    .biblioteca-filtros-opciones {
-        grid-template-columns: 1fr;
-    }
-
-    .biblioteca-titulo {
-        font-size: 30px;
-    }
+@media (prefers-reduced-motion: reduce) {
+    .biblioteca-page .bib-card, .biblioteca-page .bib-progress span { transition: none; }
+    .biblioteca-page .bib-card:hover { transform: none; }
 }

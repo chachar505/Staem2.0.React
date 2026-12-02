@@ -48,8 +48,9 @@ function DetalleVideojuego() {
             {mensaje && <p className="estado-api" role="status">{mensaje}</p>}
             <section className="detalle-card">
 
-                <div className="detalle-imagen">
-                    <img
+                <div className="detalle-imagen gameup-cover">
+                    <img className="gameup-cover-bg" src={videojuego.imagen} alt="" aria-hidden="true" />
+                    <img className="gameup-cover-main"
                         src={videojuego.imagen}
                         alt={videojuego.nombre}
                     />
