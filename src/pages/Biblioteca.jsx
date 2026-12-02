@@ -1,27 +1,23 @@
-import { useState } from "react";
-import {
-    obtenerBiblioteca,
-    cambiarEstado,
-    quitarBiblioteca
-} from "../biblioteca";
+import { useEffect,useState } from "react";
+import {bibliotecaApi} from "../services/gameupApi";
 
 import "./Biblioteca.css";
 
 function Biblioteca() {
-    const [biblioteca, setBiblioteca] = useState(obtenerBiblioteca());
+    const [biblioteca, setBiblioteca] = useState([]);
+    const [cargando,setCargando]=useState(true);
+    const [error,setError]=useState('');
+    useEffect(()=>{let activo=true;bibliotecaApi.listar().then(datos=>{if(activo)setBiblioteca(datos);}).catch(e=>{if(activo)setError(e.message);}).finally(()=>{if(activo)setCargando(false);});return()=>{activo=false};},[]);
     const [busqueda, setBusqueda] = useState("");
     const [filtroEstado, setFiltroEstado] = useState("todos");
     const [filtroGenero, setFiltroGenero] = useState("todos");
     const [filtroPlataforma, setFiltroPlataforma] = useState("todas");
 
-    const marcarEstado = (id, estado) => {
-        cambiarEstado(id, estado);
-        setBiblioteca([...obtenerBiblioteca()]);
+    const marcarEstado = async (id, estado) => {
+        try{await bibliotecaApi.estado(id,estado);setBiblioteca(await bibliotecaApi.listar());}catch(e){setError(e.message);}
     };
-
-    const quitarJuego = (id) => {
-        quitarBiblioteca(id);
-        setBiblioteca([...obtenerBiblioteca()]);
+    const quitarJuego = async (id) => {
+        try{await bibliotecaApi.quitar(id);setBiblioteca(await bibliotecaApi.listar());}catch(e){setError(e.message);}
     };
 
     // Opciones para los filtros según los juegos guardados.
@@ -97,6 +93,8 @@ function Biblioteca() {
     return (
         <main className="biblioteca-page">
             <h1 className="biblioteca-titulo">Mi biblioteca</h1>
+            {cargando && <p className="estado-api">Cargando tu biblioteca...</p>}
+            {error && <p className="estado-api" role="alert">{error}</p>}
 
             <section className="biblioteca-filtros">
                 <h2>Buscar y filtrar videojuegos</h2>
@@ -156,7 +154,7 @@ function Biblioteca() {
                 </button>
             </section>
 
-            {noHayResultados ? (
+            {!cargando && (noHayResultados ? (
                 <p className="sin-juegos">
                     {biblioteca.length === 0
                         ? "Todavía no tienes videojuegos en tu biblioteca."
@@ -186,7 +184,7 @@ function Biblioteca() {
                         </section>
                     )}
                 </>
-            )}
+            ))}
         </main>
     );
 }
