@@ -1,42 +1,20 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link,useLocation,useNavigate } from "react-router-dom";
+import {useAuth} from "../context/AuthContext";
 
 import "./Login.css";
 
 function Login() {
+    const {login}=useAuth();const navigate=useNavigate();const location=useLocation();
+    const [enviando,setEnviando]=useState(false);
     const [correo, setCorreo] = useState("");
     const [contrasena, setContrasena] = useState("");
     const [error, setError] = useState("");
 
-    const iniciarSesion = (e) => {
-        e.preventDefault();
-
-        const usuarioRegistrado = JSON.parse(
-            localStorage.getItem("usuarioRegistrado")
-        );
-
-        if (!usuarioRegistrado) {
-            setError("No existe una cuenta registrada.");
-            return;
-        }
-
-        if (
-            correo !== usuarioRegistrado.correo ||
-            contrasena !== usuarioRegistrado.contrasena
-        ) {
-            setError("El correo o la contraseña son incorrectos.");
-            return;
-        }
-
-        localStorage.setItem(
-            "usuarioLogueado",
-            JSON.stringify({
-                nombre: usuarioRegistrado.nombre,
-                correo: usuarioRegistrado.correo
-            })
-        );
-
-        window.location.href = "/";
+    const iniciarSesion = async (e) => {
+        e.preventDefault();setError('');setEnviando(true);
+        try{await login(correo,contrasena);navigate(location.state?.from||'/',{replace:true});}
+        catch(e){setError(e.message);}finally{setEnviando(false);}
     };
 
     return (
@@ -96,7 +74,7 @@ function Login() {
                         type="submit"
                         className="login-boton"
                     >
-                        Iniciar sesión
+                        {enviando ? "Conectando..." : "Iniciar sesión"}
                     </button>
 
                 </form>
