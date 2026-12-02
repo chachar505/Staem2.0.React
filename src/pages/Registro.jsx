@@ -1,38 +1,22 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import {authApi} from "../services/gameupApi";
 
 function Registro() {
     const navigate = useNavigate();
 
+    const [enviando,setEnviando]=useState(false);
     const [nombre, setNombre] = useState("");
     const [correo, setCorreo] = useState("");
     const [contrasena, setContrasena] = useState("");
     const [error, setError] = useState("");
 
-    const crearCuenta = (e) => {
-        e.preventDefault();
-
-        if (
-            nombre.trim() === "" ||
-            correo.trim() === "" ||
-            contrasena.trim() === ""
-        ) {
-            setError("Completa todos los campos.");
-            return;
-        }
-
-        const usuario = {
-            nombre: nombre,
-            correo: correo,
-            contrasena: contrasena
-        };
-
-        localStorage.setItem(
-            "usuarioRegistrado",
-            JSON.stringify(usuario)
-        );
-
-        navigate("/login");
+    const crearCuenta = async (e) => {
+        e.preventDefault();setError('');
+        if(!nombre.trim()||!correo.trim()||contrasena.length<12){setError('Completa los campos e ingresa una contraseña de al menos 12 caracteres.');return;}
+        setEnviando(true);
+        try{await authApi.register(nombre,correo,contrasena);navigate('/login');}
+        catch(e){setError(e.message);}finally{setEnviando(false);}
     };
 
     return (
@@ -88,7 +72,8 @@ function Registro() {
                             className="form-control"
                             value={contrasena}
                             onChange={(e) => setContrasena(e.target.value)}
-                            placeholder="Ingresa una contraseña"
+                            placeholder="Mínimo 12 caracteres"
+                            minLength={12}
                         />
                     </div>
 
@@ -102,7 +87,7 @@ function Registro() {
                         type="submit"
                         className="btn btn-primary w-100"
                     >
-                        Crear cuenta
+                        {enviando?"Creando cuenta...":"Crear cuenta"}
                     </button>
 
                 </form>

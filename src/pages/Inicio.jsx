@@ -1,15 +1,19 @@
 import { Link } from "react-router-dom";
-import { videojuegos } from "../data/videojuegos";
+import {useJuegos} from "../hooks/useJuegos";
+
 
 import "./Inicio.css";
 
 function Inicio() {
+    const {videojuegos,cargando,error} = useJuegos();
     const juegoPrincipal = videojuegos[0];
     const juegosDestacados = videojuegos.slice(1, 5);
 
     return (
         <main className="inicio-page">
 
+            {error && <p className="estado-api" role="alert">{error}</p>}
+            {cargando && <p className="estado-api">Cargando catálogo...</p>}
             <section className="inicio-hero">
 
                 <div className="inicio-hero-contenido">

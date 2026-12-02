@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {filtrarJuegos,opcionesUnicas} from '../src/utils/catalogFilters.js';
+const juegos=[{id:1,nombre:'Minecraft',genero:'Sandbox',plataforma:'PC'},{id:2,nombre:'Mario Odyssey',genero:'Plataformas',plataforma:'Switch'},{id:3,nombre:'Mario Kart',genero:'Carreras',plataforma:'Switch'}];
+test('filtrar sin condiciones devuelve todos',()=>assert.equal(filtrarJuegos(juegos).length,3));
+test('buscar sin importar mayúsculas',()=>assert.equal(filtrarJuegos(juegos,{busqueda:'mArIo'}).length,2));
+test('género exacto',()=>assert.equal(filtrarJuegos(juegos,{genero:'Sandbox'})[0].id,1));
+test('plataforma exacta',()=>assert.equal(filtrarJuegos(juegos,{plataforma:'Switch'}).length,2));
+test('combinar filtros',()=>assert.equal(filtrarJuegos(juegos,{busqueda:'mario',genero:'Carreras',plataforma:'Switch'})[0].id,3));
+test('sin coincidencias',()=>assert.equal(filtrarJuegos(juegos,{busqueda:'x'}).length,0));
+test('opciones únicas ordenadas',()=>assert.deepEqual(opcionesUnicas(juegos,'genero'),['Carreras','Plataformas','Sandbox']));
+test('ignora espacios de búsqueda',()=>assert.equal(filtrarJuegos(juegos,{busqueda:'  minecraft '}).length,1));

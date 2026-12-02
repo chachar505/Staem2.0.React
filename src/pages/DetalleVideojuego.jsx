@@ -1,20 +1,24 @@
-import { useParams, Link } from "react-router-dom";
-import { videojuegos } from "../data/videojuegos";
-import { agregarBiblioteca } from "../biblioteca";
+import { useParams, Link, useNavigate } from "react-router-dom";
+import {useEffect,useState} from "react";
+import {useAuth} from "../context/AuthContext";
+import {juegosApi,bibliotecaApi} from "../services/gameupApi";
+
 
 import "./DetalleVideojuego.css";
 
 function DetalleVideojuego() {
     const { id } = useParams();
 
-    const videojuego = videojuegos.find(
-        (juego) => juego.id === Number(id)
-    );
-
-    const agregarJuego = () => {
-        agregarBiblioteca(videojuego);
-        alert(`${videojuego.nombre} fue agregado a tu biblioteca`);
+    const [videojuego,setVideojuego]=useState(null);
+    const [cargando,setCargando]=useState(true);
+    const [mensaje,setMensaje]=useState('');
+    const {usuario}=useAuth();const navigate=useNavigate();
+    useEffect(()=>{let activo=true;setCargando(true);juegosApi.detalle(id).then(j=>{if(activo)setVideojuego(j);}).catch(e=>{if(activo)setMensaje(e.message);}).finally(()=>{if(activo)setCargando(false);});return()=>{activo=false};},[id]);
+    const agregarJuego = async () => {
+        if(!usuario){navigate('/login');return;}
+        try{await bibliotecaApi.agregar(videojuego.id);setMensaje(`${videojuego.nombre} fue agregado a tu biblioteca`);}catch(e){setMensaje(e.message);}
     };
+    if(cargando)return <main className="detalle-page"><p className="estado-api">Cargando detalles...</p></main>;
 
     if (!videojuego) {
         return (
@@ -41,6 +45,7 @@ function DetalleVideojuego() {
                 ← Volver al catálogo
             </Link>
 
+            {mensaje && <p className="estado-api" role="status">{mensaje}</p>}
             <section className="detalle-card">
 
                 <div className="detalle-imagen">
